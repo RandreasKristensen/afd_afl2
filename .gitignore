@@ -1,0 +1,31 @@
+# Dependencies
+node_modules/
+
+# Next.js build output
+.next/
+out/
+next-env.d.ts
+*.tsbuildinfo
+
+# Secrets / environment variables (API url, cookie secret, ...)
+.env*
+
+# Vercel CLI
+.vercel/
+
+# Logs
+npm-debug.log*
+
+# Submission zip (built locally, uploaded to Brightspace)
+*.zip
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/*
+!.vscode/extensions.json
+
+# Personal study notes (as in afl1)
+AGENTS.md
+PLAN.md
