@@ -38,8 +38,9 @@ Repeated combinations live as `.card`, `.input`, `.label`, `.btn`, `.link`, `.pa
 | `violet` | `#3a1c66` | Borders, table lines, hover |
 | `lilac` | `#b9a3d9` | Secondary text |
 | `mist` | `#f1eafd` | Main text |
-| `neon` | `#39ff14` | Only interactive things: buttons, links, focus, active nav |
+| `grape` | `#6d28d9` | Buttons |
+| `neon` | `#39ff14` | Small details only: logo, item titles, active nav link, input focus, success text |
 | `danger` | `#ff5c8a` | Errors |
 
 Tailwind generates classes from the tokens automatically: `bg-plum`, `text-neon`, `border-violet`,
-and opacity variants like `bg-violet/40`. `shadow-glow` = neon glow on button hover.
+and opacity variants like `bg-violet/40`. `shadow-glow` = soft purple glow on button hover. Rule: neon is never a large area, only text-sized details.

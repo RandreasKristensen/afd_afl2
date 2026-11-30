@@ -25,7 +25,7 @@ export async function Nav() {
       ))}
       <span className="ml-auto text-sm text-lilac">Hi, {name}</span>
       <form action={logout}>
-        <button className="text-sm text-lilac hover:text-neon">Log out</button>
+        <button className="text-sm text-lilac hover:text-mist">Log out</button>
       </form>
     </nav>
   );
