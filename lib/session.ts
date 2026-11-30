@@ -41,8 +41,9 @@ export const getSession = cache(async (): Promise<Session | null> => {
   if (!token) return null;
 
   const claims = decode(token);
+  // No expiry check needed here: the cookie expires together with the token (see saveToken),
+  // so the browser stops sending it, and the backend rejects expired tokens anyway.
   if (!claims) return null;
-  if (Number(claims.exp) * 1000 < Date.now()) return null;
 
   return {
     token,

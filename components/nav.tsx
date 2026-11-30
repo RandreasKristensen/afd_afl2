@@ -14,17 +14,18 @@ export const navLinks: Record<Role, { href: string; label: string }[]> = {
 
 // Server Component: reads the role on the server, only the links reach the browser.
 export async function Nav() {
-  const { role } = await verifySession();
+  const { role, name } = await verifySession();
 
   return (
-    <nav className="flex flex-1 items-center gap-4">
+    <nav className="flex flex-1 flex-wrap items-center gap-4">
       {navLinks[role]?.map((link) => (
         <NavLink key={link.href} href={link.href}>
           {link.label}
         </NavLink>
       ))}
-      <form action={logout} className="ml-auto">
-        <button className="text-sm text-gray-500 hover:text-gray-900">Log out</button>
+      <span className="ml-auto text-sm text-lilac">Hi, {name}</span>
+      <form action={logout}>
+        <button className="text-sm text-lilac hover:text-neon">Log out</button>
       </form>
     </nav>
   );

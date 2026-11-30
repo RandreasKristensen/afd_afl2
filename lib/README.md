@@ -1,6 +1,6 @@
 # lib/ – server-only data + auth layer
 
-Every file starts with `import "server-only"`: importing it from a Client Component is a **build error**,
+`session.ts` and `api.ts` start with `import "server-only"`: importing it from a Client Component is a **build error**,
 so the token and backend URL can never be bundled into browser JavaScript by accident.
 
 | File | Job |
@@ -8,6 +8,7 @@ so the token and backend URL can never be bundled into browser JavaScript by acc
 | `types.ts` | TypeScript versions of the backend DTOs (from swagger) |
 | `session.ts` | Cookie read/write, decode JWT, `verifySession(...roles)` guard |
 | `api.ts` | `api<T>(path, init)` – the only place that calls the backend, adds `Authorization: Bearer` |
+| `form.ts` | `FormState` (what a Server Action returns to a form) + `text()` helper to read FormData |
 
 ## Data Access Layer (DAL)
 

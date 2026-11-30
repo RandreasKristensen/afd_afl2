@@ -1,21 +1,52 @@
 @import "tailwindcss";
 
-/* A few reusable classes, so the same Tailwind strings aren't repeated everywhere */
+/*
+  Palette: one hue (purple) in five lightness steps + one accent (neon green).
+  - Purples do almost everything: background, surfaces, borders, text.
+  - Neon is only used for things you can act on: buttons, links, focus, active nav.
+  - Danger is the one extra color: a pink that sits next to purple on the color wheel.
+  Every text/background pair is checked to be at least 6:1 contrast (WCAG AA = 4.5:1).
+*/
+@theme {
+  --color-night: #12071f;  /* page background (darkest) */
+  --color-plum: #1e0b35;   /* cards, header */
+  --color-violet: #3a1c66; /* borders, table lines */
+  --color-lilac: #b9a3d9;  /* secondary text */
+  --color-mist: #f1eafd;   /* main text */
+  --color-neon: #39ff14;   /* accent */
+  --color-danger: #ff5c8a; /* errors */
+
+  /* Shadows: black shadows barely show on dark backgrounds, so depth = a deep shadow
+     + a glow in the accent color on things that are interactive */
+  --shadow-deep: 0 8px 24px rgb(0 0 0 / 0.5);
+  --shadow-glow: 0 0 18px rgb(57 255 20 / 0.35);
+}
+
 @layer components {
   .card {
-    @apply rounded-lg border border-gray-200 bg-white p-6 shadow-sm;
+    @apply rounded-xl border border-violet bg-plum p-6 shadow-deep;
+  }
+  .label {
+    @apply flex flex-col gap-1 text-sm text-lilac;
   }
   .input {
-    @apply w-full rounded-md border border-gray-300 px-3 py-2;
+    @apply w-full rounded-md border border-violet bg-night px-3 py-2 text-base text-mist focus:border-neon focus:outline-none;
   }
   .btn {
-    @apply rounded-md bg-gray-900 px-4 py-2 font-medium text-white hover:bg-gray-700 disabled:opacity-50;
+    @apply inline-block rounded-md bg-neon px-4 py-2 font-semibold text-night transition hover:shadow-glow disabled:opacity-50;
+  }
+  .link {
+    @apply text-neon hover:underline;
   }
   .page-title {
-    @apply mb-4 text-2xl font-semibold;
+    @apply mb-4 text-2xl font-bold;
   }
 }
 
+html {
+  color-scheme: dark; /* native controls (select, scrollbars) render dark too */
+}
+
 body {
-  @apply bg-gray-50 text-gray-900;
+  @apply bg-night text-mist;
 }

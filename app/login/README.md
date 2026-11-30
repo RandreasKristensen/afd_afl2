@@ -1,16 +1,17 @@
 # login/ – login flow
 
 ```
-login-form.tsx (client)  --submit-->  actions.ts login() (server)
-                                        ├─ POST /api/Users/login  -> { jwt }
-                                        ├─ saveToken(jwt) -> httpOnly cookie
-                                        └─ redirect("/") -> app/page.tsx sends user to role start page
+page.tsx (server) renders <Form action={login}> (client wrapper) with <Field>s
+   --submit-->  actions.ts login() (server)
+                  ├─ POST /api/Users/login  -> { jwt }
+                  ├─ saveToken(jwt) -> httpOnly cookie
+                  └─ redirect("/") -> app/page.tsx sends user to role start page
 ```
 
 | File | Server/Client | Why |
 |---|---|---|
 | `page.tsx` | Server | No dynamic data → fully static (`○` in build output), instant first paint |
-| `login-form.tsx` | **Client** | Needs `useActionState` for the error message and pending state |
+| `components/form.tsx` | **Client** | `useActionState` for the error message and pending state |
 | `actions.ts` | Server Action | Talks to the backend and sets the cookie – things the browser must not do |
 
 **Security reasons**

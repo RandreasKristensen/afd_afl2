@@ -9,7 +9,7 @@ export function NavLink({ href, children }: { href: string; children: ReactNode 
   const active = usePathname().startsWith(href);
 
   return (
-    <Link href={href} className={active ? "font-semibold" : "text-gray-500 hover:text-gray-900"}>
+    <Link href={href} className={active ? "font-semibold text-neon" : "text-lilac hover:text-mist"}>
       {children}
     </Link>
   );

@@ -1,6 +1,14 @@
-// Create a client.
-// Plan: Client Component form (useActionState) -> Server Action -> POST /Users
-// with accountType "Client" and personalTrainerId = session.userId.
+import { UserFields } from "@/components/field";
+import { Form } from "@/components/form";
+import { createClient } from "../../actions";
+
 export default function NewClientPage() {
-  return <h1 className="page-title">New client</h1>;
+  return (
+    <section className="card max-w-lg">
+      <h1 className="page-title">New client</h1>
+      <Form action={createClient} submitLabel="Create client">
+        <UserFields />
+      </Form>
+    </section>
+  );
 }

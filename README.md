@@ -33,6 +33,6 @@ Optional `.env.local`: `API_URL=https://assignment2.swafe.dk` (that is also the 
 ## Submission checklist
 
 - [x] Prefix: `rand` (group 17)
-- [ ] Deployed URL: `____`
+- [x] Deployed URL: https://afd-afl2.vercel.app
 - [ ] Video showing every requirement (one per role)
 - [ ] `participants.txt` in the root, `node_modules` deleted, zipped as `auXXXXXX.zip`
