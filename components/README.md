@@ -8,6 +8,7 @@
 | `field.tsx` | Server | Label + input. `UserFields` = the 4 fields shared by "new trainer" and "new client" |
 | `program-table.tsx` | Server | Program table, shared by trainer and client program pages |
 | `loading.tsx` | Server | Suspense fallback text |
+| `require-role.tsx` | Server | Role check for form-only pages (no data component to do it). Renders nothing, put it in `<Suspense>` |
 
 ## Server vs Client Components
 
