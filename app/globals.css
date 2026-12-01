@@ -1,24 +1,15 @@
 @import "tailwindcss";
 
-/*
-  Palette: one hue (purple) in six steps + one accent (neon green).
-  - Purples do almost everything: background, surfaces, borders, text and buttons.
-  - Neon is a small detail only: logo, item titles, active nav link, input focus, success text.
-  - Danger is the one extra color: a pink that sits next to purple on the color wheel.
-  Every text/background pair is checked to be at least 6:1 contrast (WCAG AA = 4.5:1).
-*/
 @theme {
-  --color-night: #12071f;  /* page background (darkest) */
-  --color-plum: #1e0b35;   /* cards, header */
-  --color-violet: #3a1c66; /* borders, table lines */
-  --color-lilac: #b9a3d9;  /* secondary text */
-  --color-mist: #f1eafd;   /* main text */
-  --color-grape: #6d28d9;  /* buttons (mist text on it = 6.1:1) */
-  --color-neon: #39ff14;   /* accent */
-  --color-danger: #ff5c8a; /* errors */
+  --color-night: #12071f;
+  --color-plum: #1e0b35;
+  --color-violet: #3a1c66;
+  --color-lilac: #b9a3d9;
+  --color-mist: #f1eafd;
+  --color-grape: #6d28d9;
+  --color-neon: #39ff14;
+  --color-danger: #ff5c8a;
 
-  /* Shadows: black shadows barely show on dark backgrounds, so depth = a deep shadow
-     + a soft purple glow when hovering a button */
   --shadow-deep: 0 8px 24px rgb(0 0 0 / 0.5);
   --shadow-glow: 0 0 16px rgb(139 92 246 / 0.5);
 }
@@ -45,7 +36,7 @@
 }
 
 html {
-  color-scheme: dark; /* native controls (select, scrollbars) render dark too */
+  color-scheme: dark;
 }
 
 body {

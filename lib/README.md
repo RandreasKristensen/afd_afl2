@@ -20,7 +20,7 @@ so the token and backend URL can never be bundled into browser JavaScript by acc
 
 ## Security notes
 
-- **JWT is only decoded, not verified.** The signing key belongs to the backend. Decoding is only used for routing/UI (role, userId). Real authorization = the backend validating the token on each request.
-- **Defence in depth:** `proxy.ts` (cookie exists?) → `verifySession` (valid, not expired, right role?) → backend (signature + permissions).
+- **JWT is only decoded, not verified.** The signing key belongs to the backend. Claims and expiry are checked locally, then an uncached authenticated backend request validates the token before accepting the session. The backend also authorizes every data request.
+- **Defence in depth:** `proxy.ts` (cookie exists?) → `verifySession` (claim structure, expiry, backend token validation, right role?) → backend (signature + permissions).
 - **Never pass the `Session` object to a Client Component** – it contains the token. Pass only what the UI needs (e.g. a name).
 - Nothing is cached with `'use cache'`: data is per user, and cache keys are stored in plain text.

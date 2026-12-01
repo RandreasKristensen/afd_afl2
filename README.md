@@ -27,7 +27,7 @@ Optional `.env.local`: `API_URL=https://assignment2.swafe.dk` (that is also the 
 ## The three rules this app follows
 
 1. **Server by default.** Pages are Server Components. `'use client'` only on small leaves that need state, events or browser APIs.
-2. **The token never reaches the browser.** It lives in an `httpOnly` cookie and the backend is only called from the server (`lib/api.ts`).
+2. **Browser JavaScript cannot read the token.** It lives in an `httpOnly` cookie and the backend is only called from the server (`lib/api.ts`).
 3. **Static shell first, data streams after.** Anything reading cookies or fetching sits inside `<Suspense>`, so headings and nav render instantly.
 
 ## Submission checklist

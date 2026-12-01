@@ -1,0 +1,5 @@
+au747266 Andreas Rand Kristensen
+
+GitLab: https://gitlab.au.dk/au747266/afd_afl2
+Website: https://afd-afl2.vercel.app
+Prefix: rand
